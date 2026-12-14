@@ -6,6 +6,7 @@ namespace ShiftCover\Tests\Wallets;
 
 use InvalidArgumentException;
 use PHPUnit\Framework\Attributes\Test;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\TestCase;
 use ShiftCover\Wallets\InMemoryWallets;
 use ShiftCover\Wallets\PaymentDeclined;
@@ -50,10 +51,14 @@ final class TopUpWalletTest extends TestCase
     }
 
     #[Test]
-    public function it_refuses_a_top_up_that_is_not_positive(): void
+    #[TestWith([0.00])]
+    #[TestWith([-5.00])]
+    #[TestWith([NAN])]
+    #[TestWith([INF])]
+    public function it_refuses_a_top_up_that_is_not_a_positive_amount(float $amount): void
     {
         $this->expectException(InvalidArgumentException::class);
 
-        (new TopUpWallet($this->wallets, $this->createStub(PaymentGateway::class)))->handle('d1', 0.00);
+        (new TopUpWallet($this->wallets, $this->createStub(PaymentGateway::class)))->handle('d1', $amount);
     }
 }

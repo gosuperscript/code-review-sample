@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace ShiftCover\Tests\Rating;
 
+use InvalidArgumentException;
+use PHPUnit\Framework\Attributes\TestWith;
 use PHPUnit\Framework\Attributes\Test;
 use PHPUnit\Framework\TestCase;
 use ShiftCover\Rating\RateCard;
@@ -26,5 +28,16 @@ final class RateCardTest extends TestCase
         $this->expectException(UnratedVehicle::class);
 
         (new RateCard(['van' => 0.62]))->shiftPremium('bicycle', 4);
+    }
+
+    #[Test]
+    #[TestWith([0])]
+    #[TestWith([-4])]
+    #[TestWith([25])]
+    public function it_refuses_a_shift_length_outside_one_to_twenty_four_hours(int $hours): void
+    {
+        $this->expectException(InvalidArgumentException::class);
+
+        (new RateCard(['van' => 0.62]))->shiftPremium('van', $hours);
     }
 }

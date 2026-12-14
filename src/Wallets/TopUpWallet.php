@@ -18,7 +18,7 @@ final class TopUpWallet
 
     public function handle(string $driverId, float $amount): void
     {
-        if ($amount <= 0) {
+        if (! is_finite($amount) || $amount <= 0) {
             throw new InvalidArgumentException('A top-up must be a positive amount.');
         }
 
