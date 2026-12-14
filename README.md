@@ -4,13 +4,13 @@ Pay-as-you-go insurance for self-employed delivery drivers.
 
 ## The product
 
-Drivers work shifts for a delivery platform and buy cover shift by shift rather than as an annual policy.
+Our customers are self-employed couriers who take shifts through a delivery app. Cover is priced and paid per shift, instead of through a yearly policy.
 
-- A driver keeps a prepaid **wallet** with us and tops it up by card.
-- Every **shift** a driver works is insured. The **premium** for that shift, plus Insurance Premium Tax, comes out of their wallet.
-- Each morning the delivery platform sends us a file of the shifts worked the day before.
-- The driver can see their balance and what has happened on it.
-- Each month we pay the insurer the premium collected for its drivers, using the **insurer statement**.
+- Each driver holds a prepaid balance with us, funded by card payments in our app.
+- Cover attaches to each shift. The shift's premium, plus Insurance Premium Tax, is deducted from the balance.
+- The delivery partner reports the previous day's completed shifts to us in a file every morning.
+- Drivers can check their balance and its history in the app.
+- At month end we settle the premium collected with the insurer, using the **insurer statement**.
 
 ## The code
 
